@@ -1,0 +1,292 @@
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+.reconciliation-container {
+    height: 100vh;
+    background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+    padding: 15px;
+    overflow: hidden;
+    display: flex;
+    flex-direction: column;
+    position: relative;
+}
+
+h1 {
+    text-align: center;
+    color: white;
+    margin-bottom: 5px;
+    font-size: 1.8em;
+    text-shadow: 2px 2px 4px rgba(0,0,0,0.3);
+    padding: 0 15px;
+}
+
+.subtitle {
+    text-align: center;
+    color: rgba(255, 255, 255, 0.9);
+    margin-bottom: 15px;
+    font-size: 1em;
+}
+
+.dom-container {
+    display: flex;
+    gap: 30px;
+    justify-content: center;
+    margin-bottom: 15px;
+    flex-wrap: nowrap;
+    position: relative;
+    max-width: 100%;
+    margin-left: auto;
+    margin-right: auto;
+    flex-shrink: 0;
+}
+
+.dom-block {
+    background: white;
+    border-radius: 12px;
+    padding: 15px;
+    box-shadow: 0 10px 30px rgba(0,0,0,0.3);
+    min-width: 240px;
+    position: relative;
+    overflow: hidden;
+    flex: 1;
+    max-width: 380px;
+}
+
+.dom-title {
+    font-size: 1.1em;
+    font-weight: bold;
+    margin-bottom: 12px;
+    text-align: center;
+    padding: 8px;
+    border-radius: 8px;
+}
+
+.real-dom .dom-title {
+    background: linear-gradient(135deg, #f093fb 0%, #f5576c 100%);
+    color: white;
+}
+
+.virtual-dom .dom-title {
+    background: linear-gradient(135deg, #4facfe 0%, #00f2fe 100%);
+    color: white;
+}
+
+.dom-elements {
+    position: relative;
+}
+
+.element {
+    background: #f5f5f5;
+    border: 2px solid #ddd;
+    border-radius: 6px;
+    padding: 10px;
+    margin: 8px 0;
+    transition: all 0.3s ease;
+    position: relative;
+}
+
+.element-label {
+    font-size: 0.75em;
+    color: #666;
+    margin-bottom: 3px;
+}
+
+.element-content {
+    font-weight: bold;
+    color: #333;
+    font-size: 0.9em;
+}
+
+.changed {
+    background: #fff3cd;
+    border-color: #ffc107;
+    animation: pulse 0.5s ease;
+}
+
+.highlight {
+    background: #d4edda;
+    border-color: #28a745;
+    box-shadow: 0 0 20px rgba(40, 167, 69, 0.5);
+    animation: highlight-pulse 1s ease infinite;
+}
+
+@keyframes pulse {
+    0%, 100% { transform: scale(1); }
+    50% { transform: scale(1.05); }
+}
+
+@keyframes highlight-pulse {
+    0%, 100% { box-shadow: 0 0 20px rgba(40, 167, 69, 0.5); }
+    50% { box-shadow: 0 0 30px rgba(40, 167, 69, 0.8); }
+}
+
+.scan-line {
+    position: absolute;
+    left: 0;
+    width: 100%;
+    height: 3px;
+    background: linear-gradient(90deg, 
+        transparent 0%, 
+        #00f2fe 20%, 
+        #4facfe 50%, 
+        #00f2fe 80%, 
+        transparent 100%);
+    box-shadow: 0 0 10px #4facfe;
+    animation: scan 2s ease-in-out;
+    z-index: 10;
+}
+
+@keyframes scan {
+    0% { top: 0; }
+    100% { top: 100%; }
+}
+
+.comparison-arrow {
+    font-size: 2em;
+    color: white;
+    position: absolute;
+    left: 50%;
+    transform: translateX(-50%);
+    top: 40%;
+    opacity: 0;
+    transition: opacity 0.3s ease;
+}
+
+.comparing .comparison-arrow {
+    opacity: 1;
+    animation: bounce 2s infinite;
+}
+
+@keyframes bounce {
+    0%, 100% { transform: translateX(-50%) translateY(-10px); }
+    50% { transform: translateX(-50%) translateY(10px); }
+}
+
+.process-steps {
+    background: rgba(255, 255, 255, 0.95);
+    border-radius: 12px;
+    padding: 15px;
+    margin: 0 auto 10px;
+    box-shadow: 0 10px 30px rgba(0,0,0,0.3);
+    max-width: 100%;
+    flex-shrink: 0;
+}
+
+.step {
+    display: flex;
+    align-items: center;
+    padding: 8px 12px;
+    margin: 6px 0;
+    border-radius: 8px;
+    background: #f8f9fa;
+    transition: all 0.3s ease;
+}
+
+.step.active {
+    background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+    color: white;
+    transform: scale(1.01);
+    box-shadow: 0 3px 10px rgba(102, 126, 234, 0.4);
+}
+
+.step-number {
+    width: 30px;
+    height: 30px;
+    border-radius: 50%;
+    background: #667eea;
+    color: white;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-weight: bold;
+    margin-right: 12px;
+    font-size: 0.9em;
+    flex-shrink: 0;
+}
+
+.step.active .step-number {
+    background: white;
+    color: #667eea;
+}
+
+.step-text {
+    flex: 1;
+    font-size: 0.85em;
+}
+
+.controls {
+    position: absolute;
+    top: 15px;
+    right: 15px;
+    z-index: 100;
+}
+
+.controls button {
+    background: white;
+    color: #667eea;
+    border: none;
+    padding: 10px 25px;
+    font-size: 0.9em;
+    font-weight: bold;
+    border-radius: 25px;
+    cursor: pointer;
+    box-shadow: 0 3px 10px rgba(0,0,0,0.3);
+    transition: all 0.3s ease;
+    margin-left: 8px;
+}
+
+.controls button:hover {
+    transform: translateY(-2px);
+    box-shadow: 0 5px 15px rgba(0,0,0,0.3);
+}
+
+.controls button:active {
+    transform: translateY(0);
+}
+
+.controls button:disabled {
+    opacity: 0.5;
+    cursor: not-allowed;
+}
+
+@media (max-width: 768px) {
+    h1 {
+        font-size: 1.4em;
+    }
+    
+    .subtitle {
+        font-size: 0.85em;
+    }
+    
+    .dom-container {
+        gap: 15px;
+        flex-direction: column;
+    }
+    
+    .dom-block {
+        min-width: 100%;
+        max-width: 100%;
+    }
+
+    .comparison-arrow {
+        position: relative;
+        transform: rotate(90deg);
+        margin: 10px 0;
+        font-size: 1.5em;
+    }
+
+    .controls {
+        top: 10px;
+        right: 10px;
+    }
+
+    .controls button {
+        padding: 8px 15px;
+        font-size: 0.8em;
+        margin-left: 5px;
+    }
+}
+
